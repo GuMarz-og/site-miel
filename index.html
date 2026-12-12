@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Butineuses du Val de Loire — Apiculteur Récoltant</title>
+  <meta name="description" content="Les Butineuses du Val de Loire : miels artisanaux récoltés à la main, vente directe à la boutique, présence sur les marchés locaux et commerces partenaires." />
+  <link rel="icon" type="image/png" href="assets/logo-abeille.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="Les Butineuses du Val de Loire - Accueil">
+        <img src="assets/logo-complet.png" alt="Les Butineuses du Val de Loire" class="brand-logo" />
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#miels">Nos Miels</a>
+        <a href="#miellerie">La Miellerie</a>
+        <a href="#agenda">Agenda des Marchés</a>
+        <a href="#boutique">Points de vente</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Récolte artisanale &amp; locale</p>
+          <h1>Le goût authentique du miel de nos campagnes</h1>
+          <p class="hero-lead">
+            Nos abeilles butinent les prairies sauvages, les bois de châtaigniers et les vergers
+            de la région. Chaque pot est extrait à froid et mis en pot directement à la miellerie.
+          </p>
+          <div class="hero-actions">
+            <a href="#agenda" class="btn btn-primary">Voir les prochains marchés</a>
+            <a href="#boutique" class="btn btn-secondary">Trouver les commerces partenaires</a>
+          </div>
+          <dl class="hero-highlights">
+            <div>
+              <dt>100 %</dt>
+              <dd>Pur &amp; non chauffé</dd>
+            </div>
+            <div>
+              <dt>30 ruches</dt>
+              <dd>En conduite raisonnée</dd>
+            </div>
+            <div>
+              <dt>Vente directe</dt>
+              <dd>Boutique &amp; marchés &amp; commerces partenaires</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="honey-card">
+            <img src="assets/logo-complet.png" alt="" class="honey-card-logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nos Miels -->
+    <section id="miels" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">La récolte</p>
+          <h2>Nos miels et produits de la ruche</h2>
+          <p>Disponibles en pots de 250 g et 500 g à la boutique, commerces partenaires ainsi que sur nos stands de marché.</p>
+        </div>
+
+        <div class="cards-grid">
+
+          <article class="product-card">
+            <div class="swatch swatch-fleurs" aria-hidden="true"></div>
+            <h3>Miel Toutes Fleurs</h3>
+            <p class="product-meta">Liquide &amp; fruité • Été</p>
+            <p>Issu des prairies fleuries du plateau, un miel équilibré aux notes végétales douces apprécié de toute la famille.</p>
+            <p class="product-price">8 € <small>/ 500 g</small></p>
+          </article>
+
+          <article class="product-card">
+            <div class="swatch swatch-fleurs" aria-hidden="true"></div>
+            <h3>Miel Toutes Fleurs</h3>
+            <p class="product-meta">Liquide &amp; fruité • Printemps</p>
+            <p>Issu des prairies fleuries du plateau, un miel équilibré aux notes végétales douces apprécié de toute la famille.</p>
+            <p class="product-price">8 € <small>/ 500 g</small></p>
+          </article>
+
+          <article class="product-card">
+            <div class="swatch swatch-cremeux" aria-hidden="true"></div>
+            <h3>Miel Toutes Fleurs</h3>
+            <p class="product-meta">Crémeux &amp; fruité • Printemps</p>
+            <p>Issu des prairies fleuries du plateau, un miel équilibré aux notes végétales douces apprécié de toute la famille.</p>
+            <p class="product-price">8 € <small>/ 500 g</small></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Miellerie -->
+    <section id="miellerie" class="section section-alt">
+      <div class="container story-grid">
+        <div>
+          <p class="eyebrow">Notre savoir-faire</p>
+          <h2>Une apiculture respectueuse du rythme des abeilles</h2>
+          <p>
+            Installé au cœur du Val de Loire, notre rucher compte une trentaine de colonies réparties sur des emplacements
+            préservés, loin des cultures intensives. Nous laissons toujours suffisamment de réserves aux abeilles pour
+            passer l'hiver sereinement.
+          </p>
+          <p>
+            Lors de la récolte, les cadres sont désoperculés à la main puis extraits à froid par centrifugation afin de
+            préserver toutes les enzymes, arômes et vertus naturelles du miel.
+          </p>
+        </div>
+        <ul class="story-list">
+          <li>
+            <strong>Extraction à froid</strong>
+            <span>Aucun chauffage excessif ni filtration industrielle.</span>
+          </li>
+          <li>
+            <strong>Pollinisation locale</strong>
+            <span>Des ruchers sédentaires et de courtes transhumances locales.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Agenda des Marchés -->
+    <section id="agenda" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Où nous retrouver</p>
+          <h2>Agenda des futurs marchés</h2>
+          <p>Retrouvez notre stand pour déguster nos miels ou récupérer une commande.</p>
+        </div>
+
+        <div class="agenda-toolbar" role="toolbar" aria-label="Filtrer les marchés">
+          <div class="filter-group">
+            <button type="button" class="filter-btn is-active" data-filter="all">Tous les rendez-vous</button>
+            <button type="button" class="filter-btn" data-filter="hebdo">Marchés hebdomadaires</button>
+            <button type="button" class="filter-btn" data-filter="evenement">Fêtes &amp; Marchés spéciaux</button>
+          </div>
+          <p class="agenda-count" id="agenda-count" aria-live="polite"></p>
+        </div>
+
+        <div class="agenda-layout">
+          <div id="agenda-list" class="agenda-list" aria-live="polite">
+            <!-- Injecté par script.js -->
+          </div>
+
+          <aside class="agenda-aside">
+            <div class="aside-card">
+              <h3>Commande pour un marché</h3>
+              <p>
+                Vous souhaitez être certain d'avoir votre pot de miel ?
+                Appelez-nous la veille avant 18 h, nous le mettrons de côté sur le stand.
+              </p>
+              <a href="" class="btn btn-secondary btn-full">Appeler : 00 00 00 00 00</a>
+            </div>
+            <div class="aside-card">
+              <h3>Export calendrier</h3>
+              <p>
+                Chaque date dispose d'un bouton <strong>« Ajouter (.ics) »</strong> pour enregistrer le marché dans votre
+                agenda Google, Apple ou Outlook.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Boutique & Carte -->
+    <section id="boutique" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Vente directe à la ferme</p>
+          <h2>Nos points de ventes</h2>
+          <p>Retrouvez nos miels frais directement à la ferme ou dans les commerces partenaires.</p>
+        </div>
+
+        <div class="shop-grid">
+          <div class="shop-info">
+            <h3>Adresse &amp; Horaires</h3>
+            <p class="shop-address">
+              <strong>Les Butineuses du Val de Loire</strong><br />
+              Allones (49650)<br />
+            </p>
+
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <th>Mercredi</th>
+                  <td>14 h 00 – 18 h 30</td>
+                </tr>
+                <tr>
+                  <th>Vendredi</th>
+                  <td>14 h 00 – 19 h 00</td>
+                </tr>
+                <tr>
+                  <th>Samedi</th>
+                  <td>09 h 30 – 12 h 30 &amp; 14 h 30 – 18 h 00</td>
+                </tr>
+                <tr>
+                  <th>Autres jours</th>
+                  <td>Sur rendez-vous par téléphone</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="shop-actions">
+              <a
+                class="btn btn-primary"
+                href="https://www.openstreetmap.org/?mlat=47.292806&amp;mlon=0.023083#map=15/47.292806/0.023083"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ouvrir l'itinéraire
+              </a>
+              <button type="button" id="center-map-btn" class="btn btn-secondary">
+                Recentrer la carte
+              </button>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <div id="boutique-map" class="map-box" role="region" aria-label="Carte indiquant l'emplacement de la boutique"></div>
+            <p class="map-note" id="map-status">
+              Cliquez sur le marqueur doré pour afficher les détails de la boutique.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Écrire à l'apiculteur</p>
+          <h2>Une question ou une commande ?</h2>
+          <p>
+            Pour toute demande de coffrets d'entreprise, visite de groupe ou réservation de pots,
+            envoyez-nous un message via ce formulaire.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Téléphone :</strong> <a href="">0000000000</a></li>
+            <li><strong>Email :</strong> <a href="">bonjour@lesbutineusesduvaldeloire.fr</a></li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="name">Nom et prénom</label>
+            <input id="name" name="name" type="text" required placeholder="Camille Martin" />
+          </div>
+          <div class="form-row">
+            <label for="email">Adresse email</label>
+            <input id="email" name="email" type="email" required placeholder="camille@exemple.fr" />
+          </div>
+          <div class="form-row">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Bonjour, je souhaiterais réserver 2 pots de miel de printemps pour le marché de samedi..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <img src="assets/logo-abeille.png" alt="" class="footer-bee" />
+        <span>© <span id="current-year">2026</span> Les Butineuses du Val de Loire — Apiculteur récoltant.</span>
+      </p>
+      <p class="footer-links">
+        <a href="#accueil">Haut de page</a>
+        <a href="#agenda">Marchés</a>
+        <a href="#boutique">Points de vente</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
