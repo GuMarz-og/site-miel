@@ -121,6 +121,19 @@ a {
   width: 22px;
   height: 2px;
   background: var(--brown);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Typography & Sections */
@@ -156,10 +169,27 @@ h2 {
   padding: 4.5rem 0;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 .section-alt {
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+/* Arrière-plan préparé pour une future photo de la miellerie */
+.section-miellerie {
+  /* Remplacer `none` par `url("assets/miellerie.jpg")` */
+  --miellerie-bg-image: none;
+  background-color: var(--bg-alt);
+  background-image:
+    linear-gradient(180deg, rgba(245, 237, 217, 0.9) 0%, rgba(245, 237, 217, 0.94) 100%),
+    var(--miellerie-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .section-header {
@@ -219,18 +249,27 @@ h2 {
 
 /* Hero */
 .hero {
-  padding: 4rem 0 4.5rem;
-  background:
+  /* Remplacer `none` par `url("assets/hero.jpg")` pour ajouter une photo d'arrière-plan */
+  --hero-bg-image: none;
+  padding: 4.5rem 0;
+  background-color: #fffaf0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.88) 0%, rgba(253, 250, 242, 0.95) 100%),
     radial-gradient(circle at 85% 20%, rgba(244, 185, 66, 0.22), transparent 45%),
-    linear-gradient(180deg, #fffaf0 0%, var(--bg) 100%);
+    var(--hero-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
-  align-items: center;
-  gap: 3rem;
+  grid-template-columns: 1fr;
+}
+
+.hero-content {
+  max-width: 740px;
 }
 
 .hero-lead {
@@ -269,29 +308,6 @@ h2 {
   color: var(--text-muted);
 }
 
-.honey-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 2.25rem 1.75rem;
-  text-align: center;
-  box-shadow: var(--shadow);
-}
-
-.honey-card-logo {
-  display: block;
-  width: min(300px, 100%);
-  height: auto;
-  margin: 0 auto;
-}
-
-.honey-card-caption {
-  margin: 0.5rem 0 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
 /* Products */
 .cards-grid {
   display: grid;
@@ -317,7 +333,6 @@ h2 {
 
 .swatch-cremeux { background: linear-gradient(90deg, #ffe28a, #f4c145); }
 .swatch-fleurs { background: linear-gradient(90deg, #f3b53c, #df8f1b); }
-.swatch-ruche { background: linear-gradient(90deg, #d79c4c, #8c5a2b); }
 
 .product-card h3 {
   font-size: 1.4rem;
@@ -337,11 +352,18 @@ h2 {
   font-size: 0.96rem;
 }
 
-.product-price {
+.product-footer {
   margin-top: auto;
-  margin-bottom: 0;
   padding-top: 0.85rem;
   border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-price {
+  margin: 0;
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--brown);
@@ -351,6 +373,20 @@ h2 {
   font-weight: 400;
   color: var(--text-muted);
   font-size: 0.88rem;
+}
+
+.product-toggle {
+  display: none;
+  align-items: center;
+  background: var(--honey-soft);
+  color: var(--brown);
+  border: 1px solid #eed28c;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Story */
@@ -758,6 +794,10 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .brand-logo {
+    height: 44px;
+  }
+
   .nav-toggle {
     display: flex;
   }
@@ -770,18 +810,77 @@ h2 {
     right: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem 4%;
-    gap: 0.85rem;
+    align-items: stretch;
+    padding: 0.75rem 4% 1.1rem;
+    gap: 0.25rem;
   }
 
   .main-nav.is-open {
     display: flex;
   }
 
+  .main-nav a {
+    display: block;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid rgba(229, 216, 188, 0.55);
+  }
+
+  .main-nav .nav-cta {
+    margin-top: 0.5rem;
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.25rem;
+  }
+
   .cards-grid {
     grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .product-card {
+    padding: 0.95rem 1.05rem;
+    cursor: pointer;
+  }
+
+  .product-card .swatch {
+    height: 6px;
+    margin-bottom: 0.6rem;
+  }
+
+  .product-card h3 {
+    font-size: 1.22rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .product-meta {
+    margin-bottom: 0.55rem;
+  }
+
+  .product-desc {
+    display: none;
+    margin-bottom: 0.65rem;
+    font-size: 0.92rem;
+  }
+
+  .product-card.is-expanded .product-desc {
+    display: block;
+  }
+
+  .product-footer {
+    padding-top: 0.6rem;
+  }
+
+  .product-toggle {
+    display: inline-flex;
   }
 
   .market-card {
@@ -791,5 +890,26 @@ h2 {
   .ics-btn {
     grid-column: 1 / -1;
     justify-self: start;
+  }
+
+  .map-box {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-actions,
+  .shop-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn,
+  .shop-actions .btn {
+    width: 100%;
+  }
+
+  .hero-highlights {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 }

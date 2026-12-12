@@ -172,10 +172,11 @@ function initMap() {
     popupAnchor: [0, -18],
   });
 
+  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${BOUTIQUE.coords[0]},${BOUTIQUE.coords[1]}`;
   const marker = window.L.marker(BOUTIQUE.coords, { icon: honeyIcon }).addTo(map);
   marker
     .bindPopup(
-      `<strong>${BOUTIQUE.name}</strong><br>${BOUTIQUE.address}<br><small>${BOUTIQUE.hours}</small>`
+      `<strong>${BOUTIQUE.name}</strong><br>${BOUTIQUE.address}<br><small>${BOUTIQUE.hours}</small><br><a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">Itinéraire Google Maps</a>`
     )
     .openPopup();
 
@@ -192,6 +193,11 @@ function initNavigation() {
   const nav = document.getElementById("main-nav");
   if (!toggle || !nav) return;
 
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("is-open");
+  };
+
   toggle.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!expanded));
@@ -199,10 +205,21 @@ function initNavigation() {
   });
 
   nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      toggle.setAttribute("aria-expanded", "false");
-      nav.classList.remove("is-open");
-    });
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav.classList.contains("is-open")) return;
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      closeMenu();
+      toggle.focus();
+    }
   });
 }
 
@@ -229,8 +246,31 @@ function initContactForm() {
   });
 }
 
+function initProductCards() {
+  const mobileQuery = window.matchMedia("(max-width: 720px)");
+  const cards = document.querySelectorAll(".product-card");
+
+  cards.forEach((card) => {
+    const toggleBtn = card.querySelector(".product-toggle");
+    if (!toggleBtn) return;
+
+    const toggleCard = () => {
+      const expanded = card.classList.toggle("is-expanded");
+      toggleBtn.setAttribute("aria-expanded", String(expanded));
+      toggleBtn.textContent = expanded ? "Masquer" : "Voir la description";
+    };
+
+    card.addEventListener("click", (event) => {
+      if (!mobileQuery.matches) return;
+      if (event.target.closest("a")) return;
+      toggleCard();
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
+  initProductCards();
   initAgenda();
   initMap();
   initContactForm();
