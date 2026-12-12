@@ -116,11 +116,39 @@ function renderMarkets(filter) {
         <p class="market-meta">${weekday} • ${market.startTime.replace(":", "h")} – ${market.endTime.replace(":", "h")} • ${market.place}</p>
         <p class="market-desc">${market.description}</p>
       </div>
-      <button type="button" class="btn btn-secondary ics-btn">Ajouter (.ics)</button>
+      <div class="market-actions">
+        <button type="button" class="btn btn-secondary ics-btn">Ajouter (.ics)</button>
+        <button type="button" class="ics-help-btn" aria-expanded="false" aria-label="Information sur l'export calendrier">?</button>
+        <div class="ics-tooltip" role="tooltip" hidden>
+          Enregistrez ce marché dans votre agenda Google, Apple ou Outlook grâce au fichier .ics.
+        </div>
+      </div>
     `;
 
     card.querySelector(".ics-btn").addEventListener("click", () => downloadIcs(market));
+
+    const helpBtn = card.querySelector(".ics-help-btn");
+    const tooltip = card.querySelector(".ics-tooltip");
+    helpBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = tooltip.hasAttribute("hidden");
+      closeAllTooltips();
+      if (willOpen) {
+        tooltip.removeAttribute("hidden");
+        helpBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+
     listEl.appendChild(card);
+  });
+}
+
+function closeAllTooltips() {
+  document.querySelectorAll(".ics-tooltip").forEach((tip) => {
+    tip.setAttribute("hidden", "");
+  });
+  document.querySelectorAll(".ics-help-btn").forEach((btn) => {
+    btn.setAttribute("aria-expanded", "false");
   });
 }
 
@@ -134,13 +162,24 @@ function initAgenda() {
     });
   });
 
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".market-actions")) {
+      closeAllTooltips();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAllTooltips();
+    }
+  });
+
   renderMarkets("all");
 }
 
 function initMap() {
   const mapEl = document.getElementById("boutique-map");
   const statusEl = document.getElementById("map-status");
-  const centerBtn = document.getElementById("center-map-btn");
   if (!mapEl) return;
 
   if (typeof window.L === "undefined") {
@@ -179,13 +218,6 @@ function initMap() {
       `<strong>${BOUTIQUE.name}</strong><br>${BOUTIQUE.address}<br><small>${BOUTIQUE.hours}</small><br><a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">Itinéraire Google Maps</a>`
     )
     .openPopup();
-
-  if (centerBtn) {
-    centerBtn.addEventListener("click", () => {
-      map.setView(BOUTIQUE.coords, 14, { animate: true });
-      marker.openPopup();
-    });
-  }
 }
 
 function initNavigation() {
